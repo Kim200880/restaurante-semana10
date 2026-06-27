@@ -1,11 +1,14 @@
 class Producto:
-    def __init__(self, nombre, categoria, precio):
+    def __init__(self, nombre: str, categoria: str, precio: float, cantidad_disponible: int, disponible: bool):
         self.nombre = nombre
         self.categoria = categoria
         self.precio = precio
+        self.cantidad_disponible = cantidad_disponible
+        self.disponible = disponible
 
     def mostrar_informacion(self):
-        return f"{self.nombre} - {self.categoria} - ${self.precio}"
+        estado = "Disponible" if self.disponible else "No disponible"
+        return f"{self.nombre} | Categoría: {self.categoria} | Precio: ${self.precio} | Cantidad: {self.cantidad_disponible} | Estado: {estado}"
 
     def __str__(self):
         return self.mostrar_informacion()

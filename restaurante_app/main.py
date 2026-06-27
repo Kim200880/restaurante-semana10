@@ -2,31 +2,28 @@ from modelos.producto import Producto
 from modelos.cliente import Cliente
 from servicios.restaurante import Restaurante
 
+# Crear el restaurante
+restaurante = Restaurante("Restaurante Sol de Oriente")
+# Crear productos
+producto1 = Producto("Encebollado", "Plato fuerte", 5.50, 20, True)
+producto2 = Producto("Jugo de tamarindo", "Bebida", 2.00, 15, True)
 
-def main():
+# Crear clientes
+cliente1 = Cliente("Aylany Cando", "2250069511", 24, True)
+cliente2 = Cliente("Snayder Cando", "2250069503", 30, False)
 
-    restaurante = Restaurante("Restaurante El Buen Sabor")
+# Agregar productos
+restaurante.agregar_producto(producto1)
+restaurante.agregar_producto(producto2)
 
-    producto1 = Producto("Pizza", "Plato fuerte", 8.50)
-    producto2 = Producto("Limonada", "Bebida", 2.00)
-    producto3 = Producto("Ensalada", "Entrada", 3.50)
+# Agregar clientes
+restaurante.agregar_cliente(cliente1)
+restaurante.agregar_cliente(cliente2)
 
-    cliente1 = Cliente("Abigail Cando", "0961031277")
-    cliente2 = Cliente("Yineth Cando", "0982078733")
+# Mostrar información
+print("=" * 40)
+print("SISTEMA DE GESTIÓN DEL RESTAURANTE")
+print("=" * 40)
 
-    restaurante.registrar_producto(producto1)
-    restaurante.registrar_producto(producto2)
-    restaurante.registrar_producto(producto3)
-
-    restaurante.registrar_cliente(cliente1)
-    restaurante.registrar_cliente(cliente2)
-
-    print("===== SISTEMA DE GESTIÓN DE RESTAURANTE =====")
-    print("Nombre:", restaurante.nombre)
-
-    restaurante.mostrar_productos()
-    restaurante.mostrar_clientes()
-
-
-if __name__ == "__main__":
-    main()
+restaurante.mostrar_productos()
+restaurante.mostrar_clientes()
