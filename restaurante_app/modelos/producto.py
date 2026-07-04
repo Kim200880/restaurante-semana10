@@ -1,14 +1,19 @@
+# Clase padre Producto
+
 class Producto:
-    def __init__(self, nombre: str, categoria: str, precio: float, cantidad_disponible: int, disponible: bool):
+    def __init__(self, nombre, precio, disponibilidad):
         self.nombre = nombre
-        self.categoria = categoria
-        self.precio = precio
-        self.cantidad_disponible = cantidad_disponible
-        self.disponible = disponible
+        self.__precio = precio
+        self.disponibilidad = disponibilidad
+
+    def obtener_precio(self):
+        return self.__precio
+
+    def cambiar_precio(self, nuevo_precio):
+        if nuevo_precio > 0:
+            self.__precio = nuevo_precio
+        else:
+            print("El precio debe ser mayor a cero")
 
     def mostrar_informacion(self):
-        estado = "Disponible" if self.disponible else "No disponible"
-        return f"{self.nombre} | Categoría: {self.categoria} | Precio: ${self.precio} | Cantidad: {self.cantidad_disponible} | Estado: {estado}"
-
-    def __str__(self):
-        return self.mostrar_informacion()
+        return f"Producto: {self.nombre} - Precio: ${self.__precio}"

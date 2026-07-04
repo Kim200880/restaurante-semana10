@@ -1,29 +1,30 @@
-from modelos.producto import Producto
-from modelos.cliente import Cliente
+# Archivo principal del sistema restaurante
+
+from modelos.platillo import Platillo
+from modelos.bebida import Bebida
 from servicios.restaurante import Restaurante
 
-# Crear el restaurante
-restaurante = Restaurante("Restaurante Sol de Oriente")
-# Crear productos
-producto1 = Producto("Encebollado", "Plato fuerte", 5.50, 20, True)
-producto2 = Producto("Jugo de tamarindo", "Bebida", 2.00, 15, True)
 
-# Crear clientes
-cliente1 = Cliente("Aylany Cando", "2250069511", 24, True)
-cliente2 = Cliente("Snayder Cando", "2250069503", 30, False)
+# Crear restaurante
+mi_restaurante = Restaurante("Sabores Bolivarences")
 
-# Agregar productos
-restaurante.agregar_producto(producto1)
-restaurante.agregar_producto(producto2)
 
-# Agregar clientes
-restaurante.agregar_cliente(cliente1)
-restaurante.agregar_cliente(cliente2)
+# Crear objetos Platillo
+platillo1 = Platillo("Fritada", 3.50, True, "Comida principal")
+platillo2 = Platillo("Chiguil", 2.75, True, "Entrada")
 
-# Mostrar información
-print("=" * 40)
-print("SISTEMA DE GESTIÓN DEL RESTAURANTE")
-print("=" * 40)
 
-restaurante.mostrar_productos()
-restaurante.mostrar_clientes()
+# Crear objetos Bebida
+bebida1 = Bebida("Jugo natural", 1.50, True, "Mediano")
+bebida2 = Bebida("Café", 1.25, True, "Pequeño")
+
+
+# Agregar productos al restaurante
+mi_restaurante.agregar_producto(platillo1)
+mi_restaurante.agregar_producto(platillo2)
+mi_restaurante.agregar_producto(bebida1)
+mi_restaurante.agregar_producto(bebida2)
+
+
+# Mostrar productos registrados
+mi_restaurante.mostrar_productos()

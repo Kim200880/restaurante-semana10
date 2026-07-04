@@ -1,1 +1,1 @@
-# Paquete que contiene los modelos del sistema de restaurante.
+# Inicializa el paquete de modelos del sistema restaurante

@@ -1,34 +1,56 @@
-# Sistema de Gestión de Restaurante
+# Sistema Restaurante - Semana 6 POO
 
-## Nombre del estudiante
+## Datos del estudiante
+Nombre: Kimberly Barrigas Cando
 
-Kimberly Barrigas Cando
+## Descripción del proyecto
+Este proyecto corresponde a un sistema básico de restaurante desarrollado en Python aplicando los principios de la Programación Orientada a Objetos.
 
-## Descripción
-
-Este proyecto consiste en un sistema básico de gestión de un restaurante desarrollado en Python mediante Programación Orientada a Objetos. Permite registrar productos y clientes, almacenarlos en listas y mostrar su información de manera organizada.
+El sistema permite registrar diferentes productos de un restaurante mediante una estructura modular, utilizando clases, objetos, herencia, encapsulación y polimorfismo.
 
 ## Estructura del proyecto
 
-```text
 restaurante_app/
-├── modelos/
-│   ├── __init__.py
-│   ├── producto.py
-│   └── cliente.py
-├── servicios/
-│   ├── __init__.py
-│   └── restaurante.py
-└── main.py
-```
+- modelos/
+  - producto.py
+  - platillo.py
+  - bebida.py
+- servicios/
+  - restaurante.py
+- main.py
 
-## Tipos de datos utilizados
+## Herencia aplicada
 
-- **str:** Se utiliza para almacenar nombres de productos, categorías y cédulas de los clientes.
-- **int:** Se emplea para representar la edad de los clientes y la cantidad disponible de productos.
-- **float:** Se usa para almacenar el precio de cada producto.
-- **bool:** Permite indicar si un producto está disponible y si un cliente es frecuente.
+Se implementó una clase padre llamada Producto, la cual contiene los atributos generales como nombre, precio y disponibilidad.
+
+A partir de esta clase se crearon dos clases hijas:
+
+- Platillo
+- Bebida
+
+Estas clases reutilizan los atributos principales mediante el uso de super() y agregan características propias.
+
+## Encapsulación
+
+El atributo precio fue protegido utilizando encapsulación:
+
+__precio
+
+Para acceder y modificar este valor se implementaron los métodos:
+
+- obtener_precio()
+- cambiar_precio()
+
+El método cambiar_precio() valida que el precio ingresado sea mayor a cero.
+
+## Polimorfismo
+
+El polimorfismo se aplicó mediante el método:
+
+mostrar_informacion()
+
+Este método tiene diferentes comportamientos dependiendo si el objeto corresponde a un Platillo o una Bebida.
 
 ## Reflexión
 
-El desarrollo de este proyecto permitió aplicar los conceptos de Programación Orientada a Objetos mediante una estructura modular. Además, el uso de identificadores descriptivos, tipos de datos adecuados y listas facilita la organización del código, mejora su comprensión y hace que el sistema sea más fácil de mantener y ampliar en futuros proyectos.
+La aplicación de los principios de la Programación Orientada a Objetos permite desarrollar proyectos mejor organizados y fáciles de mantener. La herencia ayuda a reutilizar código, la encapsulación protege la información y el polimorfismo permite crear sistemas más flexibles.
