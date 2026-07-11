@@ -1,56 +1,49 @@
-# Sistema Restaurante - Semana 6 POO
+# Sistema de Restaurante
 
-## Datos del estudiante
-Nombre: Kimberly Barrigas Cando
+## Estudiante
 
-## Descripción del proyecto
-Este proyecto corresponde a un sistema básico de restaurante desarrollado en Python aplicando los principios de la Programación Orientada a Objetos.
+Kimberly Barrigas Cando.
 
-El sistema permite registrar diferentes productos de un restaurante mediante una estructura modular, utilizando clases, objetos, herencia, encapsulación y polimorfismo.
+## Descripción del sistema
+
+Este proyecto corresponde a un sistema de gestión básica para un restaurante desarrollado en Python mediante Programación Orientada a Objetos. El sistema permite registrar, listar y buscar productos y clientes utilizando un menú interactivo ejecutado desde la consola.
 
 ## Estructura del proyecto
 
+```
 restaurante_app/
-- modelos/
-  - producto.py
-  - platillo.py
-  - bebida.py
-- servicios/
-  - restaurante.py
-- main.py
+├── modelos/
+│   ├── producto.py
+│   └── cliente.py
+├── servicios/
+│   └── restaurante.py
+└── main.py
+```
 
-## Herencia aplicada
+## Constructor en la clase Producto
 
-Se implementó una clase padre llamada Producto, la cual contiene los atributos generales como nombre, precio y disponibilidad.
+La clase Producto utiliza el constructor `__init__()` para crear objetos a partir de los datos ingresados por el usuario, inicializando sus atributos principales.
 
-A partir de esta clase se crearon dos clases hijas:
+## Uso de @property y @setter
 
-- Platillo
-- Bebida
+Se utilizan los decoradores `@property` y `@setter` para controlar el acceso a los atributos del producto y validar que el nombre, la categoría y el precio cumplan con las condiciones establecidas.
 
-Estas clases reutilizan los atributos principales mediante el uso de super() y agregan características propias.
+## Uso de @dataclass
 
-## Encapsulación
+La clase Cliente fue implementada con `@dataclass`, lo que facilita la creación de objetos y reduce la cantidad de código necesario para definir sus atributos.
 
-El atributo precio fue protegido utilizando encapsulación:
+## Menú interactivo
 
-__precio
+El sistema permite:
 
-Para acceder y modificar este valor se implementaron los métodos:
-
-- obtener_precio()
-- cambiar_precio()
-
-El método cambiar_precio() valida que el precio ingresado sea mayor a cero.
-
-## Polimorfismo
-
-El polimorfismo se aplicó mediante el método:
-
-mostrar_informacion()
-
-Este método tiene diferentes comportamientos dependiendo si el objeto corresponde a un Platillo o una Bebida.
+- Registrar productos.
+- Listar productos.
+- Buscar productos.
+- Registrar clientes.
+- Listar clientes.
+- Buscar clientes.
+- Salir del programa.
 
 ## Reflexión
 
-La aplicación de los principios de la Programación Orientada a Objetos permite desarrollar proyectos mejor organizados y fáciles de mantener. La herencia ayuda a reutilizar código, la encapsulación protege la información y el polimorfismo permite crear sistemas más flexibles.
+El desarrollo de este proyecto permitió comprender cómo la Programación Orientada a Objetos facilita la organización del código mediante clases y objetos. Además, se evidenció la importancia de crear objetos dinámicamente a partir de datos ingresados por el usuario, utilizando constructores, propiedades y una estructura modular que mejora la legibilidad y el mantenimiento del sistema.
