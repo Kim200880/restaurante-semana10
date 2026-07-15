@@ -2,48 +2,70 @@
 
 ## Estudiante
 
-Kimberly Barrigas Cando.
+Kimberly Abigail Barrigas Cando
 
-## Descripción del sistema
+## Descripción
 
-Este proyecto corresponde a un sistema de gestión básica para un restaurante desarrollado en Python mediante Programación Orientada a Objetos. El sistema permite registrar, listar y buscar productos y clientes utilizando un menú interactivo ejecutado desde la consola.
+Este proyecto corresponde a la Semana 8 de la asignatura Programación Orientada a Objetos. El sistema permite registrar y listar productos, bebidas y clientes mediante un menú interactivo ejecutado por consola. Se desarrolló utilizando una arquitectura modular y aplicando los principios SOLID.
 
 ## Estructura del proyecto
 
 ```
 restaurante_app/
+│
 ├── modelos/
+│   ├── __init__.py
 │   ├── producto.py
+│   ├── bebida.py
 │   └── cliente.py
+│
 ├── servicios/
+│   ├── __init__.py
 │   └── restaurante.py
-└── main.py
+│
+├── main.py
+│
+└── README.md
 ```
 
-## Constructor en la clase Producto
+## Responsabilidad de cada clase
 
-La clase Producto utiliza el constructor `__init__()` para crear objetos a partir de los datos ingresados por el usuario, inicializando sus atributos principales.
+### Producto
+Representa la información general de los productos del restaurante e implementa el método `mostrar_informacion()`.
 
-## Uso de @property y @setter
+### Bebida
+Hereda de la clase Producto y añade información específica como el tamaño y el tipo de envase.
 
-Se utilizan los decoradores `@property` y `@setter` para controlar el acceso a los atributos del producto y validar que el nombre, la categoría y el precio cumplan con las condiciones establecidas.
+### Cliente
+Representa los datos de los clientes registrados en el sistema.
 
-## Uso de @dataclass
+### Restaurante
+Administra el registro, validación y listado de productos y clientes.
 
-La clase Cliente fue implementada con `@dataclass`, lo que facilita la creación de objetos y reduce la cantidad de código necesario para definir sus atributos.
+### main.py
+Controla la interacción con el usuario mediante un menú por consola.
 
-## Menú interactivo
+## Relación entre Producto y Bebida
 
-El sistema permite:
+La clase Bebida hereda de Producto porque una bebida es un tipo de producto. Gracias a esta relación ambos objetos pueden almacenarse en la misma colección y utilizar el método `mostrar_informacion()` mediante polimorfismo.
 
-- Registrar productos.
-- Listar productos.
-- Buscar productos.
-- Registrar clientes.
-- Listar clientes.
-- Buscar clientes.
-- Salir del programa.
+## Principios SOLID aplicados
+
+### SRP (Responsabilidad Única)
+Cada clase tiene una única responsabilidad.
+
+### OCP (Abierto/Cerrado)
+La clase Bebida amplía el comportamiento de Producto sin modificar la lógica principal del sistema.
+
+### LSP (Sustitución de Liskov)
+Los objetos Bebida pueden utilizarse como objetos Producto sin afectar el funcionamiento del programa.
+
+## Ejecución
+
+1. Abrir el proyecto en Visual Studio Code.
+2. Ejecutar el archivo `main.py`.
+3. Utilizar el menú para registrar y listar productos, bebidas y clientes.
 
 ## Reflexión
 
-El desarrollo de este proyecto permitió comprender cómo la Programación Orientada a Objetos facilita la organización del código mediante clases y objetos. Además, se evidenció la importancia de crear objetos dinámicamente a partir de datos ingresados por el usuario, utilizando constructores, propiedades y una estructura modular que mejora la legibilidad y el mantenimiento del sistema.
+La aplicación de los principios SOLID permite desarrollar programas más organizados, fáciles de mantener y ampliar. Además, una estructura modular mejora la reutilización del código y facilita futuras modificaciones sin afectar el funcionamiento general del sistema.

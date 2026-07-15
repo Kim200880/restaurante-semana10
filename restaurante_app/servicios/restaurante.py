@@ -1,44 +1,36 @@
+from modelos.producto import Producto
+from modelos.cliente import Cliente
+
+
 class Restaurante:
     def __init__(self):
-        self.productos = []
-        self.clientes = []
+        self._productos: list[Producto] = []
+        self._clientes: list[Cliente] = []
 
-    def registrar_producto(self, producto):
-        self.productos.append(producto)
-        print("Producto registrado correctamente.")
+    def registrar_producto(self, producto: Producto) -> bool:
+        for producto_registrado in self._productos:
+            if producto_registrado.codigo == producto.codigo:
+                return False
 
-    def listar_productos(self):
-        if not self.productos:
-            print("No hay productos registrados.")
-            return
+        self._productos.append(producto)
+        return True
 
-        print("\nLISTA DE PRODUCTOS")
-        for producto in self.productos:
-            print(producto.mostrar_informacion())
+    def registrar_cliente(self, cliente: Cliente) -> bool:
+        for cliente_registrado in self._clientes:
+            if cliente_registrado.identificacion == cliente.identificacion:
+                return False
 
-    def buscar_producto(self, nombre):
-        for producto in self.productos:
-            if producto.nombre.lower() == nombre.lower():
-                return producto
+        self._clientes.append(cliente)
+        return True
 
-        return None
+    def listar_productos(self) -> list[str]:
+        return [
+            producto.mostrar_informacion()
+            for producto in self._productos
+        ]
 
-    def registrar_cliente(self, cliente):
-        self.clientes.append(cliente)
-        print("Cliente registrado correctamente.")
-
-    def listar_clientes(self):
-        if not self.clientes:
-            print("No hay clientes registrados.")
-            return
-
-        print("\nLISTA DE CLIENTES")
-        for cliente in self.clientes:
-            print(cliente.mostrar_informacion())
-
-    def buscar_cliente(self, id_cliente):
-        for cliente in self.clientes:
-            if cliente.id_cliente == id_cliente:
-                return cliente
-
-        return None
+    def listar_clientes(self) -> list[str]:
+        return [
+            cliente.mostrar_informacion()
+            for cliente in self._clientes
+        ]

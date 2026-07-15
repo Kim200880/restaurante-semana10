@@ -1,14 +1,12 @@
-from dataclasses import dataclass
-
-@dataclass
 class Cliente:
-    nombre: str
-    correo: str
-    id_cliente: int
+    def __init__(self, identificacion: str, nombre: str, correo: str):
+        self.identificacion = identificacion
+        self.nombre = nombre
+        self.correo = correo
 
-    def mostrar_informacion(self):
+    def mostrar_informacion(self) -> str:
         return (
-            f"ID: {self.id_cliente} | "
+            f"Identificación: {self.identificacion} | "
             f"Nombre: {self.nombre} | "
             f"Correo: {self.correo}"
         )
