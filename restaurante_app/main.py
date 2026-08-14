@@ -1,134 +1,176 @@
 from modelos.producto import Producto
-from modelos.bebida import Bebida
-from modelos.cliente import Cliente
+from modelos.usuario import Usuario
 from servicios.restaurante import Restaurante
+
+
+restaurante = Restaurante()
+
+
+def registrar_producto() -> None:
+    try:
+        codigo = input("Código del producto: ")
+        nombre = input("Nombre del producto: ")
+        categoria = input("Categoría del producto: ")
+        precio = float(input("Precio del producto: "))
+
+        producto = Producto(codigo, nombre, categoria, precio)
+
+        if restaurante.registrar_producto(producto):
+            print("Producto registrado correctamente.")
+        else:
+            print("Ya existe un producto con ese código.")
+
+    except ValueError:
+        print("El precio debe ser un número válido.")
+
+
+def buscar_producto() -> None:
+    codigo = input("Ingrese el código del producto: ")
+    producto = restaurante.buscar_producto(codigo)
+
+    if producto is not None:
+        print(producto)
+    else:
+        print("Producto no encontrado.")
+
+
+def actualizar_producto() -> None:
+    codigo = input("Código del producto a actualizar: ")
+
+    producto = restaurante.buscar_producto(codigo)
+
+    if producto is None:
+        print("Producto no encontrado.")
+        return
+
+    try:
+        nombre = input("Nuevo nombre: ")
+        categoria = input("Nueva categoría: ")
+        precio = float(input("Nuevo precio: "))
+
+        if restaurante.actualizar_producto(
+            codigo, nombre, categoria, precio
+        ):
+            print("Producto actualizado correctamente.")
+
+    except ValueError:
+        print("El precio debe ser un número válido.")
+
+
+def eliminar_producto() -> None:
+    codigo = input("Código del producto a eliminar: ")
+
+    if restaurante.eliminar_producto(codigo):
+        print("Producto eliminado correctamente.")
+    else:
+        print("Producto no encontrado.")
+
+
+def listar_productos() -> None:
+    productos = restaurante.listar_productos()
+
+    if not productos:
+        print("No hay productos registrados.")
+        return
+
+    print("\n--- PRODUCTOS REGISTRADOS ---")
+    for producto in productos:
+        print(producto)
+
+
+def registrar_usuario() -> None:
+    identificacion = input("Identificación: ")
+    nombre = input("Nombre: ")
+    correo = input("Correo: ")
+
+    usuario = Usuario(identificacion, nombre, correo)
+
+    if restaurante.registrar_usuario(usuario):
+        print("Usuario registrado correctamente.")
+    else:
+        print("Ya existe un usuario con esa identificación.")
+
+
+def listar_usuarios() -> None:
+    usuarios = restaurante.listar_usuarios()
+
+    if not usuarios:
+        print("No hay usuarios registrados.")
+        return
+
+    print("\n--- USUARIOS REGISTRADOS ---")
+    for usuario in usuarios:
+        print(usuario)
+
+
+def mostrar_categorias() -> None:
+    categorias = restaurante.obtener_categorias()
+
+    if not categorias:
+        print("No existen categorías registradas.")
+        return
+
+    print("\n--- CATEGORÍAS ---")
+    for categoria in sorted(categorias):
+        print(categoria)
+
+
+def salir() -> None:
+    print("Gracias por utilizar el sistema.")
+
+
+OPCIONES_MENU: tuple[str, ...] = (
+    "Registrar producto",
+    "Buscar producto",
+    "Actualizar producto",
+    "Eliminar producto",
+    "Listar productos",
+    "Registrar usuario",
+    "Listar usuarios",
+    "Mostrar categorías",
+    "Salir"
+)
+
+
+ACCIONES_MENU: dict[str, callable] = {
+    "1": registrar_producto,
+    "2": buscar_producto,
+    "3": actualizar_producto,
+    "4": eliminar_producto,
+    "5": listar_productos,
+    "6": registrar_usuario,
+    "7": listar_usuarios,
+    "8": mostrar_categorias,
+    "9": salir
+}
 
 
 def mostrar_menu() -> None:
     print("\n========================================")
     print("        SISTEMA DE RESTAURANTE")
     print("========================================")
-    print("1. Registrar producto")
-    print("2. Registrar bebida")
-    print("3. Registrar cliente")
-    print("----------------------------------------")
-    print("4. Listar productos")
-    print("5. Listar clientes")
-    print("----------------------------------------")
-    print("6. Salir")
 
+    for numero, opcion in enumerate(OPCIONES_MENU, start=1):
+        print(f"{numero}. {opcion}")
 
-def solicitar_precio() -> float:
-    while True:
-        try:
-            precio = float(input("Ingrese el precio: "))
-            if precio <= 0:
-                print("El precio debe ser mayor que cero.")
-                continue
-            return precio
-        except ValueError:
-            print("Ingrese un valor numérico válido.")
-
-
-def registrar_producto(restaurante: Restaurante) -> None:
-    print("\n--- REGISTRO DE PRODUCTO ---")
-    codigo = input("Código: ").strip()
-    nombre = input("Nombre: ").strip()
-    categoria = input("Categoría: ").strip()
-    precio = solicitar_precio()
-
-    producto = Producto(codigo, nombre, categoria, precio)
-
-    if restaurante.registrar_producto(producto):
-        print("Producto registrado correctamente.")
-    else:
-        print("No se pudo registrar: el código ya existe.")
-
-
-def registrar_bebida(restaurante: Restaurante) -> None:
-    print("\n--- REGISTRO DE BEBIDA ---")
-    codigo = input("Código: ").strip()
-    nombre = input("Nombre: ").strip()
-    categoria = input("Categoría: ").strip()
-    precio = solicitar_precio()
-    tamanio = input("Tamaño: ").strip()
-    tipo_envase = input("Tipo de envase: ").strip()
-
-    bebida = Bebida(
-        codigo,
-        nombre,
-        categoria,
-        precio,
-        tamanio,
-        tipo_envase
-    )
-
-    if restaurante.registrar_producto(bebida):
-        print("Bebida registrada correctamente.")
-    else:
-        print("No se pudo registrar: el código ya existe.")
-
-
-def registrar_cliente(restaurante: Restaurante) -> None:
-    print("\n--- REGISTRO DE CLIENTE ---")
-    identificacion = input("Identificación: ").strip()
-    nombre = input("Nombre: ").strip()
-    correo = input("Correo: ").strip()
-
-    cliente = Cliente(identificacion, nombre, correo)
-
-    if restaurante.registrar_cliente(cliente):
-        print("Cliente registrado correctamente.")
-    else:
-        print("No se pudo registrar: la identificación ya existe.")
-
-
-def listar_productos(restaurante: Restaurante) -> None:
-    print("\n--- LISTA DE PRODUCTOS ---")
-    productos = restaurante.listar_productos()
-
-    if not productos:
-        print("No existen productos registrados.")
-        return
-
-    for posicion, producto in enumerate(productos, start=1):
-        print(f"{posicion}. {producto}")
-
-
-def listar_clientes(restaurante: Restaurante) -> None:
-    print("\n--- LISTA DE CLIENTES ---")
-    clientes = restaurante.listar_clientes()
-
-    if not clientes:
-        print("No existen clientes registrados.")
-        return
-
-    for posicion, cliente in enumerate(clientes, start=1):
-        print(f"{posicion}. {cliente}")
+    print("========================================")
 
 
 def main() -> None:
-    restaurante = Restaurante()
-
     while True:
         mostrar_menu()
-        opcion = input("Seleccione una opción: ").strip()
+        opcion = input("Seleccione una opción: ")
 
-        if opcion == "1":
-            registrar_producto(restaurante)
-        elif opcion == "2":
-            registrar_bebida(restaurante)
-        elif opcion == "3":
-            registrar_cliente(restaurante)
-        elif opcion == "4":
-            listar_productos(restaurante)
-        elif opcion == "5":
-            listar_clientes(restaurante)
-        elif opcion == "6":
-            print("Gracias por utilizar el sistema.")
+        accion = ACCIONES_MENU.get(opcion)
+
+        if accion is None:
+            print("Opción no válida.")
+            continue
+
+        accion()
+
+        if opcion == "9":
             break
-        else:
-            print("Opción no válida. Intente nuevamente.")
 
 
 if __name__ == "__main__":

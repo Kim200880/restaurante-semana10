@@ -5,7 +5,7 @@ class Producto:
         self.categoria = categoria
         self.precio = precio
 
-    def mostrar_informacion(self) -> str:
+    def __str__(self) -> str:
         return (
             f"Código: {self.codigo} | "
             f"Nombre: {self.nombre} | "

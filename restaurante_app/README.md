@@ -1,71 +1,78 @@
-# Sistema de Restaurante
-
-## Estudiante
-
-Kimberly Abigail Barrigas Cando
+# Restaurante App - Semana 9
 
 ## Descripción
 
-Este proyecto corresponde a la Semana 8 de la asignatura Programación Orientada a Objetos. El sistema permite registrar y listar productos, bebidas y clientes mediante un menú interactivo ejecutado por consola. Se desarrolló utilizando una arquitectura modular y aplicando los principios SOLID.
+Este proyecto corresponde a la Semana 9 de la asignatura Programación Orientada a Objetos. Consiste en un sistema básico para la administración de productos y usuarios de un restaurante mediante Python.
+
+El programa permite registrar, buscar, actualizar, eliminar y listar productos. También permite registrar y listar usuarios, además de mostrar las categorías de productos sin elementos repetidos.
 
 ## Estructura del proyecto
 
-```
+```text
 restaurante_app/
-│
 ├── modelos/
 │   ├── __init__.py
 │   ├── producto.py
-│   ├── bebida.py
-│   └── cliente.py
-│
+│   └── usuario.py
 ├── servicios/
 │   ├── __init__.py
 │   └── restaurante.py
-│
 ├── main.py
-│
 └── README.md
 ```
 
-## Responsabilidad de cada clase
+## Componentes
 
-### Producto
-Representa la información general de los productos del restaurante e implementa el método `mostrar_informacion()`.
+* **producto.py:** contiene la clase `Producto`, con los atributos código, nombre, categoría y precio.
+* **usuario.py:** contiene la clase `Usuario`, con identificación, nombre y correo.
+* **restaurante.py:** contiene la clase `Restaurante`, encargada de administrar las colecciones de productos y usuarios.
+* **main.py:** contiene el menú interactivo y permite al usuario utilizar las diferentes funciones del sistema.
+* **README.md:** contiene la documentación general del proyecto.
 
-### Bebida
-Hereda de la clase Producto y añade información específica como el tamaño y el tipo de envase.
+## Estructuras de datos utilizadas
 
-### Cliente
-Representa los datos de los clientes registrados en el sistema.
+### Lista (list)
 
-### Restaurante
-Administra el registro, validación y listado de productos y clientes.
+Se utilizan listas para almacenar los productos y usuarios registrados. Esta estructura permite agregar, buscar, actualizar y eliminar elementos durante la ejecución del programa.
 
-### main.py
-Controla la interacción con el usuario mediante un menú por consola.
+### Tupla (tuple)
 
-## Relación entre Producto y Bebida
+Se utiliza una tupla para almacenar las opciones del menú principal, debido a que estas opciones permanecen estables durante la ejecución.
 
-La clase Bebida hereda de Producto porque una bebida es un tipo de producto. Gracias a esta relación ambos objetos pueden almacenarse en la misma colección y utilizar el método `mostrar_informacion()` mediante polimorfismo.
+### Diccionario (dict)
 
-## Principios SOLID aplicados
+Se utiliza un diccionario para relacionar cada número del menú con la función correspondiente. Esto permite organizar las acciones del programa y evitar una cadena extensa de condicionales.
 
-### SRP (Responsabilidad Única)
-Cada clase tiene una única responsabilidad.
+### Conjunto (set)
 
-### OCP (Abierto/Cerrado)
-La clase Bebida amplía el comportamiento de Producto sin modificar la lógica principal del sistema.
+Se utiliza un conjunto para obtener las categorías de los productos registrados sin valores duplicados.
 
-### LSP (Sustitución de Liskov)
-Los objetos Bebida pueden utilizarse como objetos Producto sin afectar el funcionamiento del programa.
+## Funcionalidades
+
+1. Registrar producto.
+2. Buscar producto.
+3. Actualizar producto.
+4. Eliminar producto.
+5. Listar productos.
+6. Registrar usuario.
+7. Listar usuarios.
+8. Mostrar categorías únicas.
+9. Salir del sistema.
 
 ## Ejecución
 
-1. Abrir el proyecto en Visual Studio Code.
-2. Ejecutar el archivo `main.py`.
-3. Utilizar el menú para registrar y listar productos, bebidas y clientes.
+Para ejecutar el proyecto se debe tener Python instalado. Desde la carpeta `restaurante_app` se ejecuta:
+
+```bash
+python main.py
+```
+
+Después se mostrará el menú principal en la consola y se podrá seleccionar cualquiera de las opciones disponibles.
 
 ## Reflexión
 
-La aplicación de los principios SOLID permite desarrollar programas más organizados, fáciles de mantener y ampliar. Además, una estructura modular mejora la reutilización del código y facilita futuras modificaciones sin afectar el funcionamiento general del sistema.
+La selección adecuada de estructuras de datos permite organizar mejor la información y facilita el desarrollo de un programa. En este proyecto, cada estructura cumple una función específica según las necesidades del sistema. El uso de listas, tuplas, diccionarios y conjuntos permite administrar los datos de manera ordenada y mantener una mejor organización del código.
+
+## Autor
+
+**Nombre completo:** Kimberly Barrigas Cando.

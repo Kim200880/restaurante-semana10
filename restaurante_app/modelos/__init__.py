@@ -1,1 +1,0 @@
-# Paquete que contiene las clases del modelo del sistema de restaurante.
